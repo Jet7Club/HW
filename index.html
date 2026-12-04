@@ -191,10 +191,18 @@ const content=[
 {text:new Date().toLocaleDateString(lang),style:"body"},
 {text:{fr:"PERSONNEL · CONFIDENTIEL",en:"PERSONAL · CONFIDENTIAL",es:"PERSONAL · CONFIDENCIAL"}[lang],style:"muted",margin:[0,3,0,0]},
 {text:[data.participant?.first,data.participant?.last,data.participant?.email,data.participant?.phone].filter(Boolean).join(" · "),style:"body"},
-{text:{fr:"Votre Étoile de Vie",en:"Your Life Star",es:"Tu Estrella de Vida"}[lang],style:"section",margin:[0,8,0,4]},
-{columns:[{svg:radar,width:190},{stack:[{text:lang==="fr"?"Vos priorités":lang==="es"?"Tus prioridades":"Your priorities",bold:true,fontSize:12,color:"#172033",margin:[0,0,0,12]},...ranked.map((x,j)=>({text:(j+1)+". "+x.n+"  "+(x.v===null?"—":Math.round(x.v*20)+"/100")+" ["+(x.i+1)+"]",bold:true,fontSize:11,color:shade(x.v),margin:[0,0,0,4]}))],width:"*"}],columnGap:14,unbreakable:true},
-{text:{fr:"Vos 6 indicateurs — scores sur 100",en:"Your 6 indicators — scores out of 100",es:"Tus 6 indicadores — puntuaciones sobre 100"}[lang],style:"section",fontSize:13,margin:[0,8,0,4]},
-{stack:names.map((n,i)=>{const v=data.scores?.[i];const effective=i===5?100-v:v;const level=effective>=70?2:effective>=40?1:0;return {text:n+"   "+(Number.isFinite(v)?v+" / 100":"—")+"   "+({fr:["Prioritaire","À renforcer","Point fort"],en:["Priority","To improve","Strength"],es:["Prioritario","A reforzar","Fortaleza"]}[lang][level]),fontSize:10,bold:true,color:["#B91C1C","#B45309","#15803D"][level],margin:[0,0,0,2]}}),unbreakable:true},
+{table:{widths:["*"],body:[[{fillColor:"#100E0A",borderColor:["#B9944E","#B9944E","#B9944E","#B9944E"],stack:[{columns:[
+{width:190,stack:[
+{text:{fr:"Votre étoile de vie",en:"Your Life Star",es:"Tu estrella de vida"}[lang],fontSize:14,bold:true,color:"#E8C879",margin:[0,0,0,3]},
+{svg:radar.replace(/#172033/g,"#E8C879").replace(/#CBD5E1/g,"#A68C50").replace(/#64748B/g,"#D4AF60").replace(/#334155/g,"#E8C879"),width:172,alignment:"center"},
+{text:{fr:"Vos priorités",en:"Your priorities",es:"Tus prioridades"}[lang],fontSize:13,bold:true,color:"#E8C879",margin:[0,3,0,6]},
+...ranked.map((x,j)=>({text:(j+1)+". "+x.n+"  "+(x.v===null?"—":Math.round(x.v*20)+"/100")+" ["+(x.i+1)+"]",fontSize:9,bold:true,color:x.v===null?"#D1D5DB":x.v<2?"#F87171":x.v<3.5?"#F5B544":"#4ADE80",margin:[0,0,0,4]}))
+]},
+{width:"*",stack:[
+{text:{fr:"Vos 6 indicateurs — scores sur 100",en:"Your 6 indicators — scores out of 100",es:"Tus 6 indicadores — puntuaciones sobre 100"}[lang],fontSize:12,bold:true,color:"#E8C879",margin:[0,0,0,8]},
+{table:{widths:["*","*"],body:[0,2,4].map(start=>[start,start+1].map(i=>{const v=data.scores?.[i];const effective=i===5?100-v:v;const level=effective>=70?2:effective>=40?1:0;const c=Number.isFinite(v)?["#F87171","#F5B544","#4ADE80"][level]:"#D1D5DB";return {fillColor:"#19150E",borderColor:[c,c,c,c],stack:[{text:names[i]||"",fontSize:9,bold:true,color:"#E8C879",margin:[0,0,0,4]},{text:Number.isFinite(v)?v+" / 100":"—",fontSize:17,bold:true,color:c,margin:[0,0,0,5]},{canvas:[{type:"rect",x:0,y:0,w:100,h:5,r:2,color:"#403627"},...(Number.isFinite(v)&&v>0?[{type:"rect",x:0,y:0,w:Math.min(100,v),h:5,r:2,color:c}]:[])],margin:[0,0,0,5]},{text:Number.isFinite(v)?({fr:["Prioritaire","À renforcer","Point fort"],en:["Priority","To improve","Strength"],es:["Prioritario","A reforzar","Fortaleza"]}[lang][level]):"—",fontSize:8,color:c}],margin:[0,4,0,4]};}))},layout:{hLineWidth:()=>0.7,vLineWidth:()=>0.7,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>5,paddingBottom:()=>5}}
+]}
+],columnGap:12,margin:[0,8,0,0],unbreakable:true}]}]]},layout:{hLineWidth:()=>0.8,vLineWidth:()=>0.8,paddingLeft:()=>8,paddingRight:()=>8,paddingTop:()=>6,paddingBottom:()=>8},unbreakable:true},
 {pageBreak:"before",text:lang==="fr"?"PARTIE 1 — 6 QUESTIONS ET RÉPONSES":lang==="es"?"PARTE 1 — 6 PREGUNTAS Y RESPUESTAS":"PART 1 — 6 QUESTIONS AND ANSWERS",style:"section",margin:[0,12,0,8]},
 ...(data.firstQuestions||[]).map((x,i)=>({stack:[{text:x.q,style:"question"},colorAnswer(x)],margin:[0,0,0,11],unbreakable:true})),
 {text:lang==="fr"?"PARTIE 2 — 25 QUESTIONS ET RÉPONSES":lang==="es"?"PARTE 2 — 25 PREGUNTAS Y RESPUESTAS":"PART 2 — 25 QUESTIONS AND ANSWERS",style:"section",margin:[0,12,0,8]},
